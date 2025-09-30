@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BürgerPortal Kommunal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            touch-action: manipulation;
+        }
+        
+        .btn-touch {
+            min-height: 60px;
+            min-width: 120px;
+            font-size: 1.1rem;
+        }
+        
+        .document-card {
+            transition: all 0.3s ease;
+        }
+        
+        .document-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .sidebar {
+            scrollbar-width: none;
+        }
+        
+        .sidebar::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-blue-600 text-white shadow-lg">
+        <div class="container mx-auto px-4 py-6">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-4">
+                    <i data-feather="home" class="w-8 h-8"></i>
+                    <h1 class="text-3xl font-bold">BürgerPortal</h1>
+                </div>
+                <div class="flex items-center space-x-6">
+                    <a href="/download.html" class="flex items-center space-x-2 btn-touch bg-blue-700 hover:bg-blue-800 px-6 py-3 rounded-lg">
+                        <i data-feather="download"></i>
+                        <span>App herunterladen</span>
+                    </a>
+                    <button class="flex items-center space-x-2 btn-touch bg-blue-700 hover:bg-blue-800 px-6 py-3 rounded-lg">
+                        <i data-feather="bell"></i>
+                        <span>Benachrichtigungen</span>
+                    </button>
+<a href="https://my.sklera.tv" class="flex items-center space-x-2 btn-touch bg-blue-700 hover:bg-blue-800 px-6 py-3 rounded-lg">
+                        <i data-feather="user"></i>
+                        <span>Mein Konto</span>
+                    </a>
+</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8 flex flex-col lg:flex-row gap-8">
+        <!-- Sidebar -->
+        <aside class="lg:w-1/4 bg-white rounded-xl shadow-md p-6 h-fit sticky top-8 sidebar overflow-y-auto">
+            <h2 class="text-2xl font-bold mb-6 text-blue-600">Dokumentenverwaltung</h2>
+            
+            <div class="space-y-4">
+                <a href="https://my.sklera.tv" class="w-full flex items-center space-x-3 btn-touch bg-blue-600 hover:bg-blue-700 text-white px-4 py-4 rounded-lg">
+                    <i data-feather="plus"></i>
+                    <span>Neues Dokument</span>
+                </a>
+<div class="border-t border-gray-200 pt-4">
+                    <h3 class="font-semibold text-lg mb-3">Meine Ordner</h3>
+                    <ul class="space-y-2">
+                        <li>
+                            <button class="w-full text-left flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-gray-100">
+                                <i data-feather="folder"></i>
+                                <span>Behördliche Mitteilungen</span>
+                            </button>
+                        </li>
+                        <li>
+                            <button class="w-full text-left flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-gray-100">
+                                <i data-feather="folder"></i>
+                                <span>Formulare</span>
+                            </button>
+                        </li>
+                        <li>
+                            <button class="w-full text-left flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-gray-100">
+                                <i data-feather="folder"></i>
+                                <span>Öffentliche Bekanntmachungen</span>
+                            </button>
+                        </li>
+                        <li>
+                            <button class="w-full text-left flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-gray-100">
+                                <i data-feather="folder-plus"></i>
+                                <span>Neuer Ordner</span>
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="border-t border-gray-200 pt-4">
+                    <h3 class="font-semibold text-lg mb-3">Filter</h3>
+                    <div class="space-y-2">
+                        <div class="flex items-center">
+                            <input type="checkbox" id="expiring" class="w-5 h-5">
+                            <label for="expiring" class="ml-2">Bald ablaufend</label>
+                        </div>
+                        <div class="flex items-center">
+                            <input type="checkbox" id="expired" class="w-5 h-5">
+                            <label for="expired" class="ml-2">Abgelaufen</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Document Area -->
+        <section class="lg:w-3/4">
+            <div class="bg-white rounded-xl shadow-md p-6 mb-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold text-blue-600">Aktuelle Dokumente</h2>
+                    <div class="relative">
+                        <input type="text" placeholder="Dokumente suchen..." class="pl-10 pr-4 py-3 border rounded-lg w-64">
+                        <i data-feather="search" class="absolute left-3 top-3.5 text-gray-400"></i>
+                    </div>
+                </div>
+                
+                <!-- Document Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Document Card 1 -->
+                    <div class="document-card bg-white border border-gray-200 rounded-xl overflow-hidden hover:shadow-md">
+                        <div class="p-5">
+                            <div class="flex justify-between items-start mb-3">
+                                <div class="flex items-center space-x-2">
+                                    <i data-feather="file-text" class="text-blue-600"></i>
+                                    <span class="font-medium">PDF</span>
+                                </div>
+                                <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded">Aktiv</span>
+                            </div>
+                            <h3 class="text-lg font-semibold mb-2">Baustelleninformation</h3>
+                            <p class="text-gray-600 text-sm mb-4">Informationen zur Straßensperrung in der Innenstadt vom 15.07.2023 bis 30.08.2023</p>
+                            <div class="flex justify-between items-center text-sm">
+                                <span class="text-gray-500">Gültig bis: 30.08.2023</span>
+                                <button onclick="generateQR('Baustelleninformation')" class="text-blue-600 hover:text-blue-800">
+                                    <i data-feather="share-2"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Document Card 2 -->
+                    <div class="document-card bg-white border border-gray-200 rounded-xl overflow-hidden hover:shadow-md">
+                        <div class="p-5">
+                            <div class="flex justify-between items-start mb-3">
+                                <div class="flex items-center space-x-2">
+                                    <i data-feather="image" class="text-blue-600"></i>
+                                    <span class="font-medium">JPG</span>
+                                </div>
+                                <span class="bg-yellow-100 text-yellow-800 text-xs px-2 py-1 rounded">Bald ablaufend</span>
+                            </div>
+                            <h3 class="text-lg font-semibold mb-2">Stadtplan Änderungen</h3>
+                            <p class="text-gray-600 text-sm mb-4">Aktualisierter Stadtplan mit neuen Radwegen und Fußgängerzonen</p>
+                            <div class="flex justify-between items-center text-sm">
+                                <span class="text-gray-500">Gültig bis: 15.09.2023</span>
+                                <button onclick="generateQR('Stadtplan Änderungen')" class="text-blue-600 hover:text-blue-800">
+                                    <i data-feather="share-2"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Document Card 3 -->
+                    <div class="document-card bg-white border border-gray-200 rounded-xl overflow-hidden hover:shadow-md">
+                        <div class="p-5">
+                            <div class="flex justify-between items-start mb-3">
+                                <div class="flex items-center space-x-2">
+                                    <i data-feather="file-text" class="text-blue-600"></i>
+                                    <span class="font-medium">PDF</span>
+                                </div>
+                                <span class="bg-red-100 text-red-800 text-xs px-2 py-1 rounded">Abgelaufen</span>
+                            </div>
+                            <h3 class="text-lg font-semibold mb-2">Wahlinformationen</h3>
+                            <p class="text-gray-600 text-sm mb-4">Informationen zur Kommunalwahl 2023 mit allen Kandidaten und Wahllokalen</p>
+                            <div class="flex justify-between items-center text-sm">
+                                <span class="text-gray-500">Gültig bis: 12.03.2023</span>
+                                <button onclick="generateQR('Wahlinformationen')" class="text-blue-600 hover:text-blue-800">
+                                    <i data-feather="share-2"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Document Card 4 -->
+                    <div class="document-card bg-white border border-gray-200 rounded-xl overflow-hidden hover:shadow-md">
+                        <div class="p-5">
+                            <div class="flex justify-between items-start mb-3">
+                                <div class="flex items-center space-x-2">
+                                    <i data-feather="file-text" class="text-blue-600"></i>
+                                    <span class="font-medium">PDF</span>
+                                </div>
+                                <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded">Aktiv</span>
+                            </div>
+                            <h3 class="text-lg font-semibold mb-2">Müllabfuhrplan 2023</h3>
+                            <p class="text-gray-600 text-sm mb-4">Aktualisierter Abfuhrplan für Hausmüll, Papier und Biomüll</p>
+                            <div class="flex justify-between items-center text-sm">
+                                <span class="text-gray-500">Gültig bis: 31.12.2023</span>
+                                <button onclick="generateQR('Müllabfuhrplan 2023')" class="text-blue-600 hover:text-blue-800">
+                                    <i data-feather="share-2"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Document Card 5 -->
+                    <div class="document-card bg-white border border-gray-200 rounded-xl overflow-hidden hover:shadow-md">
+                        <div class="p-5">
+                            <div class="flex justify-between items-start mb-3">
+                                <div class="flex items-center space-x-2">
+                                    <i data-feather="file-text" class="text-blue-600"></i>
+                                    <span class="font-medium">PDF</span>
+                                </div>
+                                <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded">Aktiv</span>
+                            </div>
+                            <h3 class="text-lg font-semibold mb-2">Bürgerhaushalt 2024</h3>
+                            <p class="text-gray-600 text-sm mb-4">Vorschläge und Informationen zum Bürgerhaushalt für das Jahr 2024</p>
+                            <div class="flex justify-between items-center text-sm">
+                                <span class="text-gray-500">Gültig bis: 30.11.2023</span>
+                                <button onclick="generateQR('Bürgerhaushalt 2024')" class="text-blue-600 hover:text-blue-800">
+                                    <i data-feather="share-2"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Upload Card -->
+                    <div class="document-card bg-gray-50 border-2 border-dashed border-gray-300 rounded-xl flex flex-col items-center justify-center p-8 hover:border-blue-400 hover:bg-blue-50 cursor-pointer">
+                        <i data-feather="upload" class="w-12 h-12 text-blue-600 mb-4"></i>
+                        <h3 class="text-lg font-semibold mb-2 text-center">Dokument hochladen</h3>
+                        <p class="text-gray-600 text-sm text-center mb-4">Ziehen Sie Dateien hierher oder klicken Sie zum Auswählen</p>
+                    <a href="https://my.sklera.tv" class="btn-touch bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg">
+                        Dateien auswählen
+                    </a>
+</div>
+                </div>
+            </div>
+            
+            <!-- Notifications Section -->
+            <div class="bg-white rounded-xl shadow-md p-6">
+                <h2 class="text-2xl font-bold mb-6 text-blue-600">Aktuelle Benachrichtigungen</h2>
+                
+                <div class="space-y-4">
+                    <!-- Notification 1 -->
+                    <div class="flex items-start p-4 border border-gray-200 rounded-lg hover:bg-gray-50">
+                        <div class="bg-blue-100 p-3 rounded-full mr-4">
+                            <i data-feather="alert-circle" class="text-blue-600"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="font-semibold">Straßensperrung Innenstadt</h3>
+                            <p class="text-gray-600 text-sm">Die Hauptstraße wird vom 15.07. bis 30.08.2023 für Bauarbeiten gesperrt.</p>
+                            <span class="text-xs text-gray-500">12.07.2023</span>
+                        </div>
+                        <button class="text-gray-400 hover:text-gray-600">
+                            <i data-feather="x"></i>
+                        </button>
+                    </div>
+                    
+                    <!-- Notification 2 -->
+                    <div class="flex items-start p-4 border border-gray-200 rounded-lg hover:bg-gray-50">
+                        <div class="bg-green-100 p-3 rounded-full mr-4">
+                            <i data-feather="info" class="text-green-600"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="font-semibold">Neue Radwege</h3>
+                            <p class="text-gray-600 text-sm">Ab August werden neue Radwege im Stadtgebiet angelegt.</p>
+                            <span class="text-xs text-gray-500">05.07.2023</span>
+                        </div>
+                        <button class="text-gray-400 hover:text-gray-600">
+                            <i data-feather="x"></i>
+                        </button>
+                    </div>
+                    
+                    <!-- Notification 3 -->
+                    <div class="flex items-start p-4 border border-gray-200 rounded-lg hover:bg-gray-50">
+                        <div class="bg-yellow-100 p-3 rounded-full mr-4">
+                            <i data-feather="alert-triangle" class="text-yellow-600"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="font-semibold">Wasserversorgung</h3>
+                            <p class="text-gray-600 text-sm">Am 20.07.2023 kommt es zu Wartungsarbeiten an der Wasserversorgung.</p>
+                            <span class="text-xs text-gray-500">01.07.2023</span>
+                        </div>
+                        <button class="text-gray-400 hover:text-gray-600">
+                            <i data-feather="x"></i>
+                        </button>
+                    </div>
+                </div>
+                <a href="https://my.sklera.tv" class="mt-6 btn-touch bg-gray-100 hover:bg-gray-200 text-gray-800 px-6 py-3 rounded-lg w-full">
+                    Alle Benachrichtigungen anzeigen
+                </a>
+</div>
+        </section>
+    </main>
+
+    <!-- QR Code Modal -->
+    <div id="qrModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-xl p-8 max-w-md w-full">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-xl font-bold">QR-Code generieren</h3>
+                <button onclick="closeQRModal()" class="text-gray-500 hover:text-gray-700">
+                    <i data-feather="x"></i>
+                </button>
+            </div>
+            
+            <div class="flex flex-col items-center">
+                <div id="qrCodeContainer" class="mb-6 p-4 bg-white rounded border border-gray-200"></div>
+                
+                <div class="w-full mb-6">
+                    <label class="block text-gray-700 mb-2">Gültigkeitsdauer</label>
+                    <select class="w-full p-3 border rounded-lg">
+                        <option>1 Woche</option>
+                        <option>1 Monat</option>
+                        <option>3 Monate</option>
+                        <option>6 Monate</option>
+                        <option>1 Jahr</option>
+                    </select>
+                </div>
+                
+                <button class="btn-touch bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg w-full">
+                    QR-Code herunterladen
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Upload Modal -->
+    <div id="uploadModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-xl p-8 max-w-2xl w-full">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-xl font-bold">Dokument hochladen</h3>
+                <button onclick="closeUploadModal()" class="text-gray-500 hover:text-gray-700">
+                    <i data-feather="x"></i>
+                </button>
+            </div>
+            
+            <div class="border-2 border-dashed border-gray-300 rounded-lg p-8 mb-6 text-center hover:border-blue-400 hover:bg-blue-50 cursor-pointer">
+                <i data-feather="upload" class="w-12 h-12 text-blue-600 mx-auto mb-4"></i>
+                <h4 class="font-semibold mb-2">Dateien hierher ziehen oder klicken zum Auswählen</h4>
+                <p class="text-gray-600 text-sm">PDF, JPG, PNG, DOCX bis zu 10MB</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                <div>
+                    <label class="block text-gray-700 mb-2">Dokumentname</label>
+                    <input type="text" class="w-full p-3 border rounded-lg" placeholder="z.B. Baustelleninformation">
+                </div>
+                
+                <div>
+                    <label class="block text-gray-700 mb-2">Gültig bis</label>
+                    <input type="date" class="w-full p-3 border rounded-lg">
+                </div>
+                
+                <div class="md:col-span-2">
+                    <label class="block text-gray-700 mb-2">Beschreibung</label>
+                    <textarea class="w-full p-3 border rounded-lg" rows="3" placeholder="Kurze Beschreibung des Dokuments"></textarea>
+                </div>
+                
+                <div class="md:col-span-2">
+                    <label class="block text-gray-700 mb-2">Ordner</label>
+                    <select class="w-full p-3 border rounded-lg">
+                        <option>Behördliche Mitteilungen</option>
+                        <option>Formulare</option>
+                        <option>Öffentliche Bekanntmachungen</option>
+                        <option>Neuer Ordner erstellen</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="flex justify-end space-x-4">
+                <button onclick="closeUploadModal()" class="btn-touch bg-gray-100 hover:bg-gray-200 text-gray-800 px-6 py-3 rounded-lg">
+                    Abbrechen
+                </button>
+                <button class="btn-touch bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg">
+                    Dokument hochladen
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Feather Icons
+        feather.replace();
+        
+        // QR Code Generation
+        function generateQR(documentName) {
+            const qrModal = document.getElementById('qrModal');
+            const qrCodeContainer = document.getElementById('qrCodeContainer');
+            
+            // Clear previous QR code
+            qrCodeContainer.innerHTML = '';
+            
+            // Generate QR code
+            const qr = qrcode(0, 'L');
+            qr.addData(`BürgerPortal Dokument: ${documentName}`);
+            qr.make();
+            
+            // Create QR code image element
+            const qrImg = qr.createImgTag(4);
+            qrCodeContainer.innerHTML = qrImg;
+            
+            // Show modal
+            qrModal.classList.remove('hidden');
+        }
+        
+        function closeQRModal() {
+            document.getElementById('qrModal').classList.add('hidden');
+        }
+        
+        // Upload Modal
+        function openUploadModal() {
+            document.getElementById('uploadModal').classList.remove('hidden');
+        }
+        
+        function closeUploadModal() {
+            document.getElementById('uploadModal').classList.add('hidden');
+        }
+        
+        // Make buttons more touch-friendly
+        document.querySelectorAll('button').forEach(button => {
+            button.addEventListener('touchstart', function() {
+                this.classList.add('scale-95');
+            });
+            
+            button.addEventListener('touchend', function() {
+                this.classList.remove('scale-95');
+            });
+        });
+    </script>
+</body>
+</html>
